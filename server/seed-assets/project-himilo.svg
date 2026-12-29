@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Himilo Academy project placeholder">
+  <rect width="800" height="500" fill="#2c1810"/>
+  <rect width="800" height="500" fill="#5C0020" opacity="0.55"/>
+  <path d="M280 220 L400 160 L520 220 L400 280 Z" fill="#fff"/>
+  <rect x="360" y="280" width="80" height="16" fill="#F4A6BD"/>
+  <text x="400" y="360" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="2">HIMILO ACADEMY</text>
+  <text x="400" y="400" text-anchor="middle" fill="#FDEAF0" font-family="Arial, sans-serif" font-size="18">Education &amp; Training — replace with final artwork</text>
+</svg>

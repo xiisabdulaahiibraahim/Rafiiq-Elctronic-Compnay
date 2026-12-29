@@ -1,0 +1,23 @@
+{
+  "name": "rafiiq",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RAFIIQ Marketing Agency website",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --include=dev --prefix client",
+    "db:local": "node --env-file=.env scripts/local-db.js",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:seed": "npm run db:seed --prefix server",
+    "dev": "concurrently -n db,api,web \"npm run db:local\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "embedded-postgres": "^17.0.0-beta.0",
+    "playwright-core": "^1.50.0"
+  }
+}

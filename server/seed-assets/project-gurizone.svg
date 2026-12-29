@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="GuriZone project placeholder">
+  <rect width="400" height="500" fill="#0b1f3a"/>
+  <rect x="400" width="400" height="500" fill="#5C0020"/>
+  <path d="M120 280 L200 200 L280 280 V360 H120 Z" fill="#FDEAF0"/>
+  <rect x="170" y="300" width="40" height="60" fill="#0b1f3a"/>
+  <text x="200" y="420" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="28" font-weight="700">GuriZone</text>
+  <text x="600" y="250" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22">Real Estate Brand</text>
+  <text x="600" y="290" text-anchor="middle" fill="#F4A6BD" font-family="Arial, sans-serif" font-size="16">Replace with final artwork</text>
+</svg>
