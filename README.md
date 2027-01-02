@@ -47,10 +47,10 @@ Open http://localhost:5173. Log in at http://localhost:5173/login with `ADMIN_US
 
 | Name | Needed | Meaning |
 |---|---|---|
-| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `DATABASE_URL` | yes | PostgreSQL connection string. On Vercel the connected Supabase database supplies it |
 | `JWT_SECRET`, `CSRF_SECRET` | yes | Two different random strings, at least 32 characters each |
-| `CLIENT_URL` | in production | Public address, for example `https://example.com`. Also the only origin CORS allows |
-| `NODE_ENV` | in production | `production` |
+| `CLIENT_URL` | in production, optional on Vercel | Public address, for example `https://example.com`. Also the only origin CORS allows |
+| `NODE_ENV` | in production | `production`. Vercel sets this itself |
 | `PORT` | no | Server port, 4100 by default. Most hosts set this themselves |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | for the first seed | First admin. Remove the password after the first deployment |
 | `TRUST_PROXY` | no | Reverse proxies in front of the server. 1 in production by default |
@@ -65,7 +65,29 @@ The server refuses to start in production with missing, short or example secrets
 | `npm run db:seed` | Create the first admin and content if there are none |
 | `npm run db:migrate:dev --prefix server -- --name change_name` | Create a new migration after editing `server/prisma/schema.prisma` |
 
-## Deploy
+## Deploy on Vercel with Supabase
+
+`vercel.json` holds the build settings, so nothing needs to be filled in under Build Settings.
+
+1. In Vercel choose **Add New > Project** and import the GitHub repository. Leave the root directory as it is.
+2. Under **Settings > Environment Variables**, add these for Production:
+
+   | Name | Value |
+   |---|---|
+   | `JWT_SECRET` | A new random string, at least 32 characters |
+   | `CSRF_SECRET` | A different random string, at least 32 characters |
+   | `ADMIN_USERNAME` | Name of the first admin |
+   | `ADMIN_PASSWORD` | At least 10 characters. Only needed for the first deployment |
+   | `CLIENT_URL` | Only with your own domain, for example `https://example.com` |
+
+   Do not copy your local `.env` to Vercel. Its `DATABASE_URL`, `NODE_ENV` and `CLIENT_URL` only work on your computer.
+3. Under **Storage**, connect the Supabase database to this project. Vercel then adds the `POSTGRES_...` variables itself. To connect by hand instead, set `DATABASE_URL` to the **Transaction pooler** address (port 6543) from Supabase. The direct address often cannot be reached from Vercel.
+4. Redeploy. A production build creates the tables, the first admin and the starting content. Preview builds never touch the database.
+5. Open `/api/public/content` to check that the site reaches the database. Then log in, change the password under Account, and remove `ADMIN_PASSWORD` from Vercel.
+
+The server runs in Frankfurt (`fra1` in `vercel.json`). Change this to the region nearest your Supabase database.
+
+## Deploy on another host
 
 In production one Node.js server delivers the website, the dashboard and the API. You need a host that runs Node.js (Render, Railway, a VPS) and a PostgreSQL database.
 
@@ -111,4 +133,4 @@ State-changing admin requests need the session cookie and the `X-CSRF-Token` hea
 - Names, skills and photos for team members 3 and 4 (Team), which are labelled placeholders, and larger photos for the first two.
 - Facebook and TikTok links (Contact). They stay hidden until added.
 - A check of the texts in Values, Industries and Why Us before you show them.
-- A domain, a Node.js host and a PostgreSQL database.
+- A domain, if you want your own address.

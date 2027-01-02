@@ -1,12 +1,14 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../utils/prisma.js';
+import { DatabaseRateLimitStore } from '../utils/rateLimitStore.js';
 import { asyncHandler } from '../utils/errors.js';
 import { contactSchema } from '../schemas.js';
 
 const router = Router();
 
 const limiter = rateLimit({
+  store: new DatabaseRateLimitStore('contact'),
   windowMs: 60 * 60 * 1000,
   limit: 10,
   standardHeaders: true,

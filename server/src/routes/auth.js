@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../utils/prisma.js';
+import { DatabaseRateLimitStore } from '../utils/rateLimitStore.js';
 import { AppError, asyncHandler } from '../utils/errors.js';
 import { requireAuth, readSession, startSession, endSession } from '../middleware/auth.js';
 import { csrfTokenFor, requireCsrf } from '../middleware/csrf.js';
@@ -12,8 +13,9 @@ const router = Router();
 // Compared against when the username is unknown, so both cases take the same time.
 const DUMMY_HASH = bcrypt.hashSync('no-such-user', 12);
 
-const failedAttemptLimiter = () =>
+const failedAttemptLimiter = (name) =>
   rateLimit({
+    store: new DatabaseRateLimitStore(name),
     windowMs: 15 * 60 * 1000,
     limit: 5,
     skipSuccessfulRequests: true,
@@ -34,7 +36,7 @@ router.get(
 
 router.post(
   '/login',
-  failedAttemptLimiter(),
+  failedAttemptLimiter('login'),
   asyncHandler(async (req, res) => {
     const { username, password } = loginSchema.parse(req.body);
     const user = await prisma.user.findUnique({ where: { username } });
@@ -53,7 +55,7 @@ router.post(
   '/password',
   requireAuth,
   requireCsrf,
-  failedAttemptLimiter(),
+  failedAttemptLimiter('password'),
   asyncHandler(async (req, res) => {
     const { currentPassword, newPassword } = passwordSchema.parse(req.body);
     if (!(await bcrypt.compare(currentPassword, req.user.passwordHash))) {

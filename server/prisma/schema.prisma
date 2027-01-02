@@ -108,3 +108,12 @@ model Media {
 
   @@map("media")
 }
+
+/// Written with plain SQL in src/utils/rateLimitStore.js.
+model RateLimit {
+  key     String   @id
+  hits    Int
+  resetAt DateTime
+
+  @@map("rate_limits")
+}

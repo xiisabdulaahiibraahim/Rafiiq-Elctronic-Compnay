@@ -73,7 +73,7 @@ export const serveMedia = asyncHandler(async (req, res, next) => {
   const media = await prisma.media.findUnique({ where: { filename: req.params.filename } });
   if (!media?.data) return next();
   // File names are never reused, so browsers can keep them.
-  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.set('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
   res.type(media.mimeType).send(Buffer.from(media.data));
 });
 
